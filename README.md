@@ -22,7 +22,7 @@ C'est un site statique : du HTML, du CSS et du JavaScript, sans framework ni ét
 | Outil | Version | Utilité |
 |---|---|---|
 | Docker (Docker Desktop sous Windows 11, ou Docker Engine sous WSL2/Ubuntu) | avec Docker Compose v2 (commande `docker compose`) | Construire l'image et lancer l'application. |
-| Node.js | 20 ou plus récente | Lancer les tests automatisés. Facultatif : les tests peuvent aussi être lancés dans un conteneur (voir plus bas). |
+| Node.js | 22.13 ou plus récente (24 recommandée) | Lancer les tests automatisés. Facultatif : les tests peuvent aussi être lancés dans un conteneur (voir plus bas). |
 | Un navigateur web | version récente | Utiliser l'application. |
 
 ---
@@ -114,15 +114,15 @@ npm test
 ▶️ Sans Node.js, dans un conteneur temporaire :
 
 ```bash
-docker run --rm -v "$PWD":/app -w /app node:22-alpine npm test
+docker run --rm -v "$PWD":/app -w /app node:24-alpine npm test
 ```
 
-Le résultat se termine par un résumé. Les tests ont réussi quand la ligne `# fail` vaut 0 :
+Le résumé final contient notamment les lignes suivantes. Les tests ont réussi quand la ligne `fail` vaut 0 :
 
 ```
-# tests 33
-# pass 33
-# fail 0
+ℹ tests 33
+ℹ pass 33
+ℹ fail 0
 ```
 
 Le fichier `tests/dockerfile.test.js` contient un test particulier : il applique le vérificateur au `Dockerfile` du projet lui-même. Si une modification du `Dockerfile` introduit une mauvaise pratique, ce test échoue.
