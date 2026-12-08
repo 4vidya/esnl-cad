@@ -1,8 +1,7 @@
----
-# Boîte à outils conteneurs
----
+# ESNL-CAD
+ESNL-CAD (Container Administration & Deployment) est une application web qui aide à écrire, comprendre et vérifier des commandes et des fichiers Docker.
 
-Application web qui aide à écrire, comprendre et vérifier des commandes et des fichiers Docker. Elle ne lance rien sur la machine de l'utilisateur : elle produit un texte (une commande, un diagnostic) que l'on copie ensuite pour l'utiliser avec Docker sur son poste.
+Application web pédagogique qui aide à écrire, comprendre et vérifier des commandes et des fichiers Docker. Elle ne lance rien sur la machine de l'utilisateur : elle produit un texte (une commande, un diagnostic) que l'on copie ensuite pour l'utiliser avec Docker sur son poste.
 
 L'application contient trois outils.
 
@@ -31,7 +30,7 @@ C'est un site statique : du HTML, du CSS et du JavaScript, sans framework ni ét
 ---
 
 ```
-boite-outils-conteneurs/
+esnl-cad/
 ├── src/                          code de l'application (seul dossier copié dans l'image)
 │   ├── index.html                page d'accueil
 │   ├── docker-run.html           page de l'outil 1
@@ -145,13 +144,13 @@ Le `Dockerfile` part de l'image `nginxinc/nginx-unprivileged:1.30-alpine`, la va
 ▶️ Construire l'image seule, sans la lancer :
 
 ```bash
-docker build -t boite-outils-conteneurs:1.0.0 .
+docker build -t esnl-cad:1.0.0 .
 ```
 
 ▶️ Lancer l'image sans Docker Compose :
 
 ```bash
-docker run -d --name boite-outils -p 8080:8080 boite-outils-conteneurs:1.0.0
+docker run -d --name esnl-cad -p 8080:8080 esnl-cad:1.0.0
 ```
 
 ---

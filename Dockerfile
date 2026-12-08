@@ -1,4 +1,4 @@
-# Image de l'application "Boîte à outils conteneurs"
+# Image de l'application "ESNL-CAD" (Container Administration & Deployment)
 #
 # L'application est un site statique (HTML, CSS, JavaScript) servi par Nginx.
 # On utilise la variante "unprivileged" de l'image Nginx officielle :

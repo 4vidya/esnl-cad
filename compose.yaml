@@ -5,10 +5,10 @@
 # L'application est ensuite accessible sur http://localhost:8080
 
 services:
-  boite-outils:
+  esnl-cad:
     build: .
-    image: boite-outils-conteneurs:local
-    container_name: boite-outils
+    image: esnl-cad:local
+    container_name: esnl-cad
     ports:
       - "8080:8080"
     restart: unless-stopped

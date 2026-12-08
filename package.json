@@ -1,5 +1,5 @@
 {
-  "name": "boite-outils-conteneurs",
+  "name": "esnl-cad",
   "version": "1.0.0",
   "description": "Boîte à outils web pour écrire, comprendre et vérifier des commandes et fichiers Docker.",
   "private": true,
