@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commande docker run · Boîte à outils conteneurs</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="marque" href="index.html">
+        <img class="logo-esnl" src="img/logo-esnl.png" alt="ESNL, École Supérieure du Numérique des Landes">
+        <span class="marque-texte">
+          <span class="logo">Boîte à outils conteneurs</span>
+          <span class="sous-titre">Outil pédagogique · Bachelor 3</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="index.html">Accueil</a>
+        <a href="docker-run.html" aria-current="page">Commande docker run</a>
+        <a href="nom-image.html">Nom d'image</a>
+        <a href="dockerfile.html">Vérificateur de Dockerfile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Générateur de commande docker run</h1>
+    <p class="intro">On renseigne les options à gauche : la commande se met à jour à droite, avec l'explication de chaque élément. Il ne reste qu'à la copier dans un terminal.</p>
+    <aside class="apprentissage">
+      <span class="apprentissage-titre">Ce que l'on apprend ici</span>
+      <p>Lire et écrire une commande <code>docker run</code> : publier un port, conserver des données avec un volume, transmettre une configuration par une variable d'environnement et choisir une politique de redémarrage.</p>
+    </aside>
+
+    <div class="deux-colonnes">
+      <form id="formulaire" class="carte" autocomplete="off" onsubmit="return false;">
+        <div class="champ">
+          <label for="image">Image <span class="aide">Une image publiée, ou un nom libre. Exemples : nginx:1.30, mysql:8.4</span></label>
+          <input type="text" id="image" list="images-courantes" value="nginx:1.30">
+          <datalist id="images-courantes">
+            <option value="nginx:1.30">Serveur web</option>
+            <option value="httpd:2.4">Serveur web Apache</option>
+            <option value="mysql:8.4">Base de données MySQL</option>
+            <option value="postgres:17">Base de données PostgreSQL</option>
+            <option value="redis:8">Cache en mémoire</option>
+            <option value="phpmyadmin:5">Administration MySQL</option>
+          </datalist>
+        </div>
+
+        <div class="champ">
+          <label for="nom">Nom du conteneur <span class="aide">Facultatif. Sans nom, Docker en choisit un au hasard.</span></label>
+          <input type="text" id="nom" value="web">
+        </div>
+
+        <div class="champ">
+          <span class="libelle">Mode de lancement</span>
+          <label class="case"><input type="checkbox" id="detache" checked> En arrière-plan (-d)</label>
+          <label class="case"><input type="checkbox" id="supprimer"> Supprimer le conteneur à l'arrêt (--rm)</label>
+        </div>
+
+        <fieldset class="groupe">
+          <legend>Ports <span class="aide">port de la machine : port du conteneur</span></legend>
+          <div id="liste-ports"></div>
+          <div class="boutons"><button type="button" class="secondaire" data-ajouter="ports">Ajouter un port</button></div>
+        </fieldset>
+
+        <fieldset class="groupe">
+          <legend>Volumes <span class="aide">volume nommé ou dossier (./site) : chemin dans le conteneur</span></legend>
+          <div id="liste-volumes"></div>
+          <div class="boutons"><button type="button" class="secondaire" data-ajouter="volumes">Ajouter un volume</button></div>
+        </fieldset>
+
+        <fieldset class="groupe">
+          <legend>Variables d'environnement <span class="aide">NOM = valeur</span></legend>
+          <div id="liste-variables"></div>
+          <div class="boutons"><button type="button" class="secondaire" data-ajouter="variables">Ajouter une variable</button></div>
+        </fieldset>
+
+        <div class="champ">
+          <label for="redemarrage">Redémarrage automatique</label>
+          <select id="redemarrage">
+            <option value="no">Jamais (par défaut)</option>
+            <option value="always">Toujours</option>
+            <option value="unless-stopped">Toujours, sauf arrêt volontaire</option>
+            <option value="on-failure">Seulement en cas d'erreur</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="reseau">Réseau <span class="aide">Facultatif. Le réseau doit exister (docker network create).</span></label>
+          <input type="text" id="reseau">
+        </div>
+      </form>
+
+      <section class="carte resultat-fixe" aria-live="polite">
+        <h2>Commande générée</h2>
+        <div id="erreurs"></div>
+        <pre class="bloc-code" id="commande"></pre>
+        <div class="boutons">
+          <button type="button" id="copier">Copier la commande</button>
+          <span class="confirmation" id="confirmation" hidden>Commande copiée</span>
+        </div>
+        <h2>Ce que fait chaque élément</h2>
+        <ul class="explications" id="explications"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="pied-contenu">
+      <span class="cadre-logo"><img src="img/logo-trentindev.png" alt="trentinDev"></span>
+      <p class="avertissement">Cette application a une vocation exclusivement pédagogique. Elle est fournie dans le cadre des enseignements de l'École Supérieure du Numérique des Landes (ESNL), en l'état et sans garantie.</p>
+      <p class="version">Version 1.0.0<br>2026</p>
+    </div>
+  </footer>
+
+  <script src="js/outils/docker-run.js"></script>
+  <script src="js/pages/docker-run-page.js"></script>
+</body>
+</html>

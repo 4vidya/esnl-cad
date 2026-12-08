@@ -1,0 +1,14 @@
+# Lancement local de l'application :
+#   docker compose up -d --build   construit l'image et démarre le conteneur
+#   docker compose ps              affiche l'état (healthy quand la page répond)
+#   docker compose down            arrête et supprime le conteneur
+# L'application est ensuite accessible sur http://localhost:8080
+
+services:
+  boite-outils:
+    build: .
+    image: boite-outils-conteneurs:local
+    container_name: boite-outils
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

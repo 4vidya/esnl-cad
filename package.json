@@ -1,0 +1,13 @@
+{
+  "name": "boite-outils-conteneurs",
+  "version": "1.0.0",
+  "description": "Boîte à outils web pour écrire, comprendre et vérifier des commandes et fichiers Docker.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

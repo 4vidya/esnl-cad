@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boîte à outils conteneurs</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="marque" href="index.html">
+        <img class="logo-esnl" src="img/logo-esnl.png" alt="ESNL, École Supérieure du Numérique des Landes">
+        <span class="marque-texte">
+          <span class="logo">Boîte à outils conteneurs</span>
+          <span class="sous-titre">Outil pédagogique · Bachelor 3</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="docker-run.html">Commande docker run</a>
+        <a href="nom-image.html">Nom d'image</a>
+        <a href="dockerfile.html">Vérificateur de Dockerfile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Écrire, comprendre et vérifier ses conteneurs</h1>
+    <p class="intro">
+      Ces outils ne lancent rien sur votre machine : ils aident à préparer une commande ou un fichier,
+      à le comprendre et à le vérifier. On copie ensuite le résultat pour l'utiliser avec Docker sur son poste.
+    </p>
+
+    <div class="grille-outils">
+      <a class="carte carte-outil" href="docker-run.html">
+        <span class="numero">Outil 1</span>
+        <h2>Générateur de commande docker run</h2>
+        <p>Choisir une image, des ports, des volumes et des variables : la commande se construit en direct, avec l'explication de chaque option.</p>
+        <span class="exemple">docker run -d -p 8080:80 nginx:1.30</span>
+      </a>
+
+      <a class="carte carte-outil" href="nom-image.html">
+        <span class="numero">Outil 2</span>
+        <h2>Décodeur de nom d'image</h2>
+        <p>Décomposer un nom d'image en registre, espace de noms, dépôt et étiquette, et voir les valeurs que Docker ajoute sans le dire.</p>
+        <span class="exemple">nginx = docker.io/library/nginx:latest</span>
+      </a>
+
+      <a class="carte carte-outil" href="dockerfile.html">
+        <span class="numero">Outil 3</span>
+        <h2>Vérificateur de Dockerfile</h2>
+        <p>Coller un Dockerfile pour repérer les mauvaises pratiques courantes : version non précisée, exécution en root, image trop lourde.</p>
+        <span class="exemple">FROM nginx:latest  &rarr;  à corriger</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="pied-contenu">
+      <span class="cadre-logo"><img src="img/logo-trentindev.png" alt="trentinDev"></span>
+      <p class="avertissement">Cette application a une vocation exclusivement pédagogique. Elle est fournie dans le cadre des enseignements de l'École Supérieure du Numérique des Landes (ESNL), en l'état et sans garantie.</p>
+      <p class="version">Version 1.0.0<br>2026</p>
+    </div>
+  </footer>
+</body>
+</html>
