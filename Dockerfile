@@ -1,4 +1,3 @@
-
 # Image de l'application ESNL-CAD
 
 # Étape 1 : exécuter les tests avec Node.js
@@ -14,6 +13,9 @@ RUN npm test
 
 # Étape 2 : image Nginx non privilégiée mise à jour
 FROM nginx/nginx-unprivileged:1.30.9-alpine
+
+# Mise à jour des paquets Alpine pour corriger les vulnérabilités
+RUN apk upgrade --no-cache
 
 # Copie du site depuis l'étape de tests
 COPY --from=tests /app/src/ /usr/share/nginx/html/
