@@ -12,20 +12,17 @@ RUN npm ci
 COPY . .
 RUN npm test
 
-# Étape 2 : image finale Nginx non privilégiée
-FROM nginxinc/nginx-unprivileged:1.30-alpine
-
-# Mise à jour des paquets Alpine pour corriger les vulnérabilités
-USER root
-RUN apk upgrade --no-cache
+# Étape 2 : image Nginx non privilégiée mise à jour
+FROM nginx/nginx-unprivileged:1.30.9-alpine
 
 # Copie du site depuis l'étape de tests
 COPY --from=tests /app/src/ /usr/share/nginx/html/
 
-# Utilisateur non privilégié
+# Utilisateur sans privilèges
 USER 101
 
 EXPOSE 8080
 
+# Vérification de santé du serveur
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -q --spider http://127.0.0.1:8080/ || exit 1
