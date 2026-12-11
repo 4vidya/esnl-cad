@@ -15,7 +15,12 @@ RUN npm test
 FROM nginx/nginx-unprivileged:1.30.9-alpine
 
 # Mise à jour des paquets Alpine pour corriger les vulnérabilités
+# Mise à jour des paquets Alpine avec les droits administrateur
+USER root
 RUN apk upgrade --no-cache
+
+# Retour à l'utilisateur non privilégié
+USER 101
 
 # Copie du site depuis l'étape de tests
 COPY --from=tests /app/src/ /usr/share/nginx/html/
